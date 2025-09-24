@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Un regalo para mi amistad</title>
+  <style>
+    :root{--pink:#ff6b9f;--deep:#3a0b3a;--bg:#fff6fb}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:#2a2a2a}
+    header{padding:28px 20px;text-align:center;background:var(--pink);color:white}
+    header h1{margin:0;font-size:clamp(22px,5vw,36px)}
+    nav{display:flex;justify-content:center;gap:20px;background:#ffe0ef;padding:12px}
+    nav button{background:none;border:0;font-weight:700;font-size:16px;cursor:pointer;color:var(--deep)}
+    nav button.active{color:var(--pink);border-bottom:3px solid var(--pink);padding-bottom:4px}
+    section{display:none;padding:28px;max-width:900px;margin:0 auto}
+    section.active{display:block}
+    .letter{background:white;padding:24px;border-radius:16px;box-shadow:0 6px 18px rgba(48,24,48,0.08);text-align:left}
+    .letter h3{margin-top:0;color:var(--pink)}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+    footer{padding:20px;text-align:center;color:#666;font-size:14px;margin-top:40px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌸 Un regalo para ti, 💌</h1>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="carta">Carta especial</button>
+    <button class="tab" data-tab="recuerdos">Recuerdos</button>
+    <button class="tab" data-tab="mensaje">Un mensaje para ti</button>
+  </nav>
+
+  <main>
+<section id="carta" class="active">
+  <div class="letter">
+    <h3>Querida Amistad,</h3>
+    <p>Hoy quiero recordarte lo valiosa que eres para mí. Gracias por los momentos de risa, por estar en los días difíciles y por acompañarme en este viaje de la vida. Tu amistad es un regalo que siempre guardaré en mi corazón. 💖</p>
+    <p>Con cariño,<br><strong>Tu amigo y vecino el hombre araña</strong></p>
+
+    <!-- Imagen centrada -->
+    <div style="text-align:center; margin-top:20px;">
+      <img src="img/hamster_1.jpg" 
+           alt="amistad"
+           style="max-width:300px;width:100%;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,0.1);">
+    </div>
+  </div>
+</section>
+
+    <section id="recuerdos">
+      <h2 style="color:var(--deep)">Nuestros recuerdos juntos (no tenemos muchas fotos pero quizas con el tiempo podamos aumantar y tener fotos xd)📸</h2>
+      <div class="gallery">
+        <img src="img/foto_1.png" alt="recuerdo1">
+        <img src="img/foto_2.jpeg" alt="recuerdo2">
+        <img src="" alt="recuerdo3">
+        <img src="" alt="recuerdo4">
+        <img src="" alt="recuerdo1">
+        <img src="" alt="recuerdo2">
+        <img src="" alt="recuerdo3">
+        <img src="" alt="recuerdo4">
+
+      </div>
+    </section>
+
+    <section id="mensaje">
+      <div class="letter">
+        <h3>Un mensaje para ti 💌</h3>
+        <p>Siempre que pienses en mí, quiero que recuerdes que cuentas con alguien que te aprecia de verdad.  
+        Este detalle es solo una pequeña muestra de lo mucho que significa tu amistad en mi vida.
+        Me ayudaste mucho en mis momentos dificiles nose que seria de mi sin tu apoyo pues la verdad muchas gracias por confiar en mi amistad te prometi un regalo beno mas que regalo es un detalle tal vez n sea las flores amarillas que querias pero me gusatria compartir esta pagina contigo yg llenarla de nuestras aventuras juntos eres de las pocas personas que conoce mi lado tieno bueno algo de mi lado tierno la verdad me gustaria que me des la oportunidad de que lo conocieras.
+        Eres y siempre seras importante para mi todo lo que necesitas sabes que siempre intento cumplirlo gracias por apoyarme en mis momentos dificiles sabes que aqui tienes mi apoyo y te apoyare en todo lo que te propongas hacer.
+        </p>
+        <p>💖 Gracias por ser tú, simplemente tú 💖</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Con todo mi cariño • ¡Feliz Día del Amor y la Amistad! ♥
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const sections = document.querySelectorAll('section');
+
+    tabs.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        tabs.forEach(b=>b.classList.remove('active'));
+        sections.forEach(s=>s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
